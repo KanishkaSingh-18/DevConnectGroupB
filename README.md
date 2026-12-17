@@ -99,6 +99,20 @@ Tests included:
 - Checking invalid project status and owner IDs.
 - Verifying that data remains available after restarting the application.
 
+## Postman Collection
+
+The Postman collection contains requests for testing the Developer and Project APIs.
+
+[Download or view the DevConnect Postman Collection](DevConnect.postman_collection.json)
+
+It includes:
+- Developer CRUD operations.
+- Searching developers by skill.
+- Project CRUD operations.
+- Retrieving projects by developer ID.
+
+To use the collection, import the JSON file into Postman and run the application locally.
+
 ## Notes
 
 - Request and response DTOs are used to transfer data through the API.
