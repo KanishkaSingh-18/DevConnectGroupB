@@ -1,0 +1,361 @@
+{
+  "info": {
+    "name": "DevConnect API",
+    "description": "Postman collection for the DevConnect Spring Boot REST API. Base URL defaults to http://localhost:8080. Default test values: developerId=3, projectId=1, projectOwnerId=2, skill=Java. Review example POST/PUT request bodies against the project DTOs before sending.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Get All Developers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "developers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Developer By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/{{developerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "developers",
+                "{{developerId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Developers By Skill",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/search?skill={{skill}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "developers",
+                "search?skill={{skill}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Developer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "developers"
+              ]
+            },
+            "description": "Example request body. Adjust fields if your CreateDeveloperRequestDTO differs.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Developer\",\n  \"email\": \"testdeveloper@example.com\",\n  \"phone\": \"9876543210\",\n  \"bio\": \"A developer profile created for API testing\",\n  \"city\": \"Bengaluru\",\n  \"githubInURL\": \"testdeveloper\",\n  \"linkedInURL\": \"https://www.linkedin.com/in/testdeveloper\",\n  \"yearsOfExperience\": 1,\n  \"skills\": [\n    \"Java\",\n    \"Python\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Replace Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/{{developerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "developers",
+                "{{developerId}}"
+              ]
+            },
+            "description": "PUT replaces the developer details. Use an existing developerId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Developer\",\n  \"email\": \"testdeveloper@example.com\",\n  \"phone\": \"9876543210\",\n  \"bio\": \"A developer profile created for API testing\",\n  \"city\": \"Bengaluru\",\n  \"githubInURL\": \"testdeveloper\",\n  \"linkedInURL\": \"https://www.linkedin.com/in/testdeveloper\",\n  \"yearsOfExperience\": 1,\n  \"skills\": [\n    \"Java\",\n    \"Python\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Partially Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/{{developerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "developers",
+                "{{developerId}}"
+              ]
+            },
+            "description": "PATCH changes only the fields supplied in the request body.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Bengaluru\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "{{projectId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Projects By Developer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/developer/{{projectOwnerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "developer",
+                "{{projectOwnerId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects"
+              ]
+            },
+            "description": "Example body only. Check your CreateProjectRequestDTO and adjust property names/required fields before sending.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Test Collaborative Project\",\n  \"description\": \"A project created for API testing\",\n  \"status\": \"PLANNING\",\n  \"ownerId\": \"{{developerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Replace Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "{{projectId}}"
+              ]
+            },
+            "description": "Example body only. Check your project DTO for exact required fields before sending.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Test Collaborative Project\",\n  \"description\": \"A project created for API testing\",\n  \"status\": \"PLANNING\",\n  \"ownerId\": \"{{developerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Partially Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "{{projectId}}"
+              ]
+            },
+            "description": "PATCH changes only the fields supplied. Adjust the example field if needed.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Test Project\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "developerId",
+      "value": "3",
+      "type": "string"
+    },
+    {
+      "key": "projectId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "skill",
+      "value": "Java",
+      "type": "string"
+    },
+    {
+      "key": "projectOwnerId",
+      "value": "2",
+      "type": "string"
+    }
+  ]
+}
